@@ -57,3 +57,40 @@ curl -X POST http://localhost:8080/api/payments/simulate-failure \
   -H "Content-Type: application/json" \
   -d '{"senderId":1,"receiverId":2,"amount":100,"idempotencyKey":"fail-test-001"}'
 ```
+
+---
+
+## Frontend (React)
+
+A full-featured React UI located in the `/frontend` directory.
+
+### Tech Stack
+React 18, Vite, React Router v6, Axios, Lucide React
+
+### Pages
+| Route | Description |
+|-------|-------------|
+| `/` | Dashboard with user lookup and system overview |
+| `/users` | Create users and deposit funds |
+| `/transfer` | Send transfers and simulate failures |
+| `/transactions` | Full transaction history with filters |
+
+### Run Locally
+```bash
+cd frontend
+npm install
+
+# Point at your running Spring Boot backend
+echo "VITE_API_BASE_URL=" > .env.local   # blank = proxied to localhost:8080
+
+npm run dev
+```
+
+### Deploy to Vercel
+1. In the Vercel dashboard, set **Root Directory** to `frontend`
+2. Add environment variable: `VITE_API_BASE_URL=https://your-backend.railway.app`
+3. Build command: `npm run build`
+4. Output directory: `dist`
+5. Deploy
+
+The `vercel.json` inside `/frontend` handles SPA routing automatically.
